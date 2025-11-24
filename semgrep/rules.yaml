@@ -1,0 +1,23 @@
+- id: php-sql-injection-blog-insert
+  patterns:
+    - pattern: |
+        $QUERY = "INSERT INTO " . ... . $VAR . ...;
+    - metavariable-pattern:
+        metavariable: VAR
+        pattern: $INPUT
+    - metavariable-pattern:
+        metavariable: INPUT
+        pattern: $_POST[...] | $_GET[...] | $_REQUEST[...] | $pBloggerName | $pBlogEntry
+  message: |
+    Potential SQL Injection: query built using string concatenation with user-controlled data.
+
+- id: php-command-injection-nslookup
+  patterns:
+    - pattern: shell_exec("nslookup " . $TARGET)
+    - metavariable-pattern:
+        metavariable: TARGET
+        pattern: $_POST[...] | $_GET[...] | $_REQUEST[...] | $_SERVER[...]
+  message: |
+    Potential Command Injection: user input is concatenated into a system command.
+  languages: [php]
+  severity: ERROR
